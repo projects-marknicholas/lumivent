@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>BizStructure · Mobile App Features</title>
+  <!-- Tailwind CSS + Google Fonts (clean sans) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background: #f1f5f9; }
+    /* custom smooth & human-friendly styling */
+    .feature-card {
+      transition: all 0.2s ease;
+      background: #ffffff;
+    }
+    .feature-card:hover {
+      background-color: #fefce8;
+      border-color: #e2e8f0;
+      transform: translateY(-1px);
+    }
+    .dark .feature-card:hover {
+      background-color: #2d3748;
+    }
+    .section-header {
+      letter-spacing: -0.01em;
+      border-left: 4px solid;
+    }
+    .helper-text {
+      font-size: 0.7rem;
+      line-height: 1.3;
+      color: #5b6e8c;
+      display: block;
+      margin-top: 2px;
+    }
+    .dark .helper-text {
+      color: #9ca3af;
+    }
+    .field-label {
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: #0f172a;
+    }
+    .dark .field-label {
+      color: #e2e8f0;
+    }
+    /* mobile-first container: natural card style */
+    .app-container {
+      max-width: 560px;
+      margin: 1rem auto;
+      background: #ffffff;
+      border-radius: 1.75rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .app-container {
+        margin: 2rem auto;
+      }
+    }
+    .dark .app-container {
+      background: #0f172a;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+    }
+    .content-scroll {
+      scroll-behavior: smooth;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding-bottom: 2rem;
+    }
+    /* simple divider */
+    .soft-divider {
+      height: 1px;
+      background: #e9eef3;
+    }
+    .dark .soft-divider {
+      background: #1e293b;
+    }
+    /* description text style */
+    .desc-light {
+      font-size: 0.7rem;
+      color: #4b5563;
+      font-weight: 400;
+    }
+    .dark .desc-light {
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body class="bg-[#f1f5f9] dark:bg-gray-950 transition-colors duration-200">
+
+  <div class="app-container">
+    <!-- App header: minimal, no icons, clean typography -->
+    <div class="sticky top-0 z-10 bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-gray-800 px-5 py-4">
+      <div class="flex justify-between items-end">
+        <div>
+          <h1 class="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">Biz<span class="font-light">Features</span></h1>
+          <p class="text-[12px] text-gray-500 dark:text-gray-400 mt-0.5">complete financial blueprint</p>
+        </div>
+        <button id="darkModeToggle" class="text-xs px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-200 transition">🌓 Light/Dark</button>
+      </div>
+    </div>
+
+    <!-- scrollable feature list: each section exactly as described, with human-friendly description -->
+    <div class="content-scroll px-5 py-5 space-y-8">
+      
+      <!-- ========== 1. DASHBOARD ========== -->
+      <section>
+        <div class="section-header border-l-4 border-indigo-500 pl-3 mb-3">
+          <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Dashboard</h2>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Real-time financial health at a glance</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="feature-card rounded-xl border border-gray-100 dark:border-gray-800 p-3 bg-white dark:bg-gray-900/50">
+            <span class="field-label">Gross Revenue</span>
+            <div class="desc-light mt-0.5">Total sales before any deductions. Shows your top-line earning power.</div>
+          </div>
+          <div class="feature-card rounded-xl border border-gray-100 dark:border-gray-800 p-3 bg-white dark:bg-gray-900/50">
+            <span class="field-label">Gross Profit</span>
+            <div class="desc-light mt-0.5">Revenue minus direct COGS. Measures core product profitability.</div>
+          </div>
+          <div class="feature-card rounded-xl border border-gray-100 dark:border-gray-800 p-3 bg-white dark:bg-gray-900/50">
+            <span class="field-label">Monthly OPEX</span>
+            <div class="desc-light mt-0.5">Operating expenses (rent, salaries, utilities). Fixed + variable monthly costs.</div>
+          </div>
+          <div class="feature-card rounded-xl border border-gray-100 dark:border-gray-800 p-3 bg-white dark:bg-gray-900/50">
+            <span class="field-label">Net Profit</span>
+            <div class="desc-light mt-0.5">Final earnings after all expenses, taxes, and interests. The bottom line.</div>
+          </div>
+          <div class="feature-card rounded-xl border border-gray-100 dark:border-gray-800 p-3 bg-white dark:bg-gray-900/50">
+            <span class="field-label">Total COGS</span>
+            <div class="desc-light mt-0.5">Cost of Goods Sold — direct materials + labor to produce products.</div>
+          </div>
+          <div class="feature-card rounded-xl border border-gray-100 dark:border-gray-800 p-3 bg-white dark:bg-gray-900/50">
+            <span class="field-label">Total Debt</span>
+            <div class="desc-light mt-0.5">Outstanding loans & credit obligations. Total amount you owe.</div>
+          </div>
+          <div class="feature-card rounded-xl border border-gray-100 dark:border-gray-800 p-3 bg-white dark:bg-gray-900/50">
+            <span class="field-label">Total Receivables</span>
+            <div class="desc-light mt-0.5">Money owed by customers from unpaid invoices. Future cash inflow.</div>
+          </div>
+          <div class="feature-card rounded-xl border border-gray-100 dark:border-gray-800 p-3 bg-white dark:bg-gray-900/50">
+            <span class="field-label">Net Debt Position</span>
+            <div class="desc-light mt-0.5">Total debt minus cash & equivalents. Indicates leverage health.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 2. BUSINESS (subsections) ========== -->
+      <div class="soft-divider"></div>
+      <section>
+        <div class="section-header border-l-4 border-emerald-500 pl-3 mb-4">
+          <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Business</h2>
+          <p class="text-xs text-gray-500">Core operations & financial modules</p>
+        </div>
+
+        <!-- BUSINESS > DASHBOARD (extended) -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2 ml-1">📋 Dashboard (Business view)</h3>
+          <div class="grid grid-cols-2 gap-2 text-sm bg-gray-50 dark:bg-gray-900/40 rounded-xl p-3">
+            <div><span class="font-medium">Gross Revenue</span><div class="desc-light">Total income before deductions</div></div>
+            <div><span class="font-medium">Gross Profit</span><div class="desc-light">Revenue - COGS</div></div>
+            <div><span class="font-medium">Monthly OPEX</span><div class="desc-light">Operating expenses total</div></div>
+            <div><span class="font-medium">Net Profit</span><div class="desc-light">Final profit after all costs</div></div>
+            <div><span class="font-medium">Total COGS</span><div class="desc-light">Direct production cost</div></div>
+            <div><span class="font-medium">Total Debt</span><div class="desc-light">All outstanding liabilities</div></div>
+            <div><span class="font-medium">Total Receivables</span><div class="desc-light">Unpaid customer invoices</div></div>
+            <div><span class="font-medium">Total Equity</span><div class="desc-light">Owner's capital + retained earnings</div></div>
+            <div class="col-span-2"><span class="font-medium">Net Debt Position</span><div class="desc-light">Debt minus cash/liquid assets</div></div>
+          </div>
+        </div>
+
+        <!-- EXPENSES -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Expenses</h3>
+          <div class="space-y-2 text-sm bg-white dark:bg-gray-900/30 p-3 rounded-xl border border-gray-100 dark:border-gray-800">
+            <div><span class="font-medium">Name</span> <span class="desc-light">— expense title (e.g., "Office Rent")</span></div>
+            <div><span class="font-medium">Category</span> <span class="desc-light">— rent, utilities, marketing, salaries, etc.</span></div>
+            <div><span class="font-medium">Amount</span> <span class="desc-light">— monetary value of the expense</span></div>
+            <div><span class="font-medium">Frequency</span> <span class="desc-light">— daily / weekly / monthly / yearly recurrence</span></div>
+            <div><span class="font-medium">Due Date</span> <span class="desc-light">— optional deadline for payment</span></div>
+            <div><span class="font-medium">Payment Status</span> <span class="desc-light">— paid / pending / overdue</span></div>
+            <div><span class="font-medium">Remarks</span> <span class="desc-light">— additional notes or vendor reference</span></div>
+          </div>
+        </div>
+
+        <!-- SUPPLIERS -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Suppliers</h3>
+          <div class="grid grid-cols-1 gap-1 text-sm bg-white dark:bg-gray-900/30 p-3 rounded-xl border">
+            <div><span class="font-medium">Name</span> <span class="desc-light">— supplier company or individual</span></div>
+            <div><span class="font-medium">Item</span> <span class="desc-light">— product / raw material provided</span></div>
+            <div><span class="font-medium">Contact Person</span> <span class="desc-light">— main liaison</span></div>
+            <div><span class="font-medium">Contact Number</span> <span class="desc-light">— phone / mobile</span></div>
+            <div><span class="font-medium">Email (optional)</span> <span class="desc-light">— electronic correspondence</span></div>
+            <div><span class="font-medium">Address (optional)</span> <span class="desc-light">— physical location</span></div>
+            <div><span class="font-medium">Payment Terms</span> <span class="desc-light">— e.g., Net 30, Cash on delivery</span></div>
+            <div><span class="font-medium">Amount</span> <span class="desc-light">— total payable or invoice value</span></div>
+            <div><span class="font-medium">Status</span> <span class="desc-light">— paid / unpaid (track obligations)</span></div>
+          </div>
+        </div>
+
+        <!-- RAW MATERIALS -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Raw Materials</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm bg-gray-50 dark:bg-gray-900/40 p-3 rounded-xl">
+            <div><span class="font-medium">Name</span> <div class="desc-light">Material identifier (e.g., flour, steel)</div></div>
+            <div><span class="font-medium">Supplier</span> <div class="desc-light">Linked supplier name</div></div>
+            <div><span class="font-medium">Package Price</span> <div class="desc-light">Cost per entire package/bundle</div></div>
+            <div><span class="font-medium">Qty per Package</span> <div class="desc-light">Units inside one package</div></div>
+            <div><span class="font-medium">Shipping Fee</span> <div class="desc-light">Delivery cost per order</div></div>
+            <div><span class="font-medium">Unit</span> <div class="desc-light">Measurement (kg, pcs, liters)</div></div>
+            <div class="col-span-2"><span class="font-medium">Unit Cost</span> <div class="desc-light">Total cost (package + shipping) ÷ quantity per package</div></div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS (detailed) -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Products</h3>
+          <div class="space-y-1 text-sm bg-white dark:bg-gray-900/30 p-3 rounded-xl border">
+            <div><span class="font-medium">Name</span> <span class="desc-light">— product name / SKU</span></div>
+            <div><span class="font-medium">Raw Materials</span> <span class="desc-light">— list of ingredients or components used</span></div>
+            <div><span class="font-medium">Margin %</span> <span class="desc-light">— (selling price - cost) / selling price</span></div>
+            <div><span class="font-medium">Contribution Margin %</span> <span class="desc-light">— margin after variable costs, shows unit profitability</span></div>
+            <div><span class="font-medium">Selling Price</span> <span class="desc-light">— final price to customer</span></div>
+            <div><span class="font-medium">Total Cost</span> <span class="desc-light">— raw materials + labor + overhead per unit</span></div>
+            <div><span class="font-medium">Profit/Order</span> <span class="desc-light">— selling price minus total cost</span></div>
+            <div><span class="font-medium">Orders/Month</span> <span class="desc-light">— estimated monthly sales volume</span></div>
+            <div><span class="font-medium">Revenue/Month</span> <span class="desc-light">— orders × selling price</span></div>
+            <div><span class="font-medium">Breakeven Units per Day</span> <span class="desc-light">— auto-generated: fixed costs ÷ (price - variable cost) per day</span></div>
+          </div>
+        </div>
+
+        <!-- TAXES -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Taxes</h3>
+          <div class="grid grid-cols-1 gap-1 text-sm bg-gray-50 dark:bg-gray-900/40 p-3 rounded-xl">
+            <div><span class="font-medium">Tax Type</span> <div class="desc-light">VAT, income tax, withholding, local business tax</div></div>
+            <div><span class="font-medium">Tax Rate (%)</span> <div class="desc-light">Percentage applied to taxable base</div></div>
+            <div><span class="font-medium">Amount</span> <div class="desc-light">Calculated tax liability</div></div>
+            <div><span class="font-medium">Due Date</span> <div class="desc-light">Deadline for filing/payment</div></div>
+            <div><span class="font-medium">Status</span> <div class="desc-light">paid / unpaid — track compliance</div></div>
+          </div>
+        </div>
+
+        <!-- CASH FLOW / MONTH -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Cash Flow / Month</h3>
+          <div class="space-y-1 text-sm bg-white dark:bg-gray-900/30 p-3 rounded-xl border">
+            <div><span class="font-medium">Beginning Cash Balance</span> <span class="desc-light">— cash on hand at month start</span></div>
+            <div><span class="font-medium">Cash Sales</span> <span class="desc-light">— immediate cash from customers</span></div>
+            <div><span class="font-medium">Collections from Receivables</span> <span class="desc-light">— payments received on credit sales</span></div>
+            <div class="font-semibold text-indigo-700 dark:text-indigo-300">= Total Cash In =</div>
+            <div><span class="font-medium">Cash Payments to Suppliers</span> <span class="desc-light">— inventory & material payments</span></div>
+            <div><span class="font-medium">Cash Payments for Expenses</span> <span class="desc-light">— operating costs (rent, utilities, payroll)</span></div>
+            <div><span class="font-medium">Cash Payments for Debt</span> <span class="desc-light">— loan principal & interest</span></div>
+            <div class="font-semibold text-rose-700 dark:text-rose-300">= Total Cash Out =</div>
+            <div class="font-semibold">= Ending Cash Balance =</div>
+            <div class="desc-light mt-0">Beginning + Total In - Total Out. Critical for liquidity planning.</div>
+          </div>
+        </div>
+
+        <!-- SYSTEM RESULT (batch, order, discount) -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">System Result</h3>
+          <div class="space-y-3">
+            <div class="bg-gray-50 dark:bg-gray-900/40 p-3 rounded-lg"><span class="font-semibold">Per Batch</span><div class="desc-light">Batch Sub Total (ingredients) + Batch Other Costs = Batch Total Costs</div></div>
+            <div class="bg-gray-50 dark:bg-gray-900/40 p-3 rounded-lg"><span class="font-semibold">Per Order</span><div class="desc-light">Sub Total (ingredients) + Other Costs = Total Costs → Price before VAT → VAT → Regular Selling Price → Profit per Order</div></div>
+            <div class="bg-gray-50 dark:bg-gray-900/40 p-3 rounded-lg"><span class="font-semibold">With Discount</span><div class="desc-light">Discount % applied → Discount amount → Discounter price (final after discount)</div></div>
+          </div>
+        </div>
+
+        <!-- DEBT schedule -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Debt</h3>
+          <div class="grid grid-cols-1 gap-1 text-sm bg-white dark:bg-gray-900/30 p-3 rounded-xl border">
+            <div><span class="font-medium">Name (optional)</span> <span class="desc-light">— debt nickname / reference</span></div>
+            <div><span class="font-medium">Lender</span> <span class="desc-light">— bank, institution, or person</span></div>
+            <div><span class="font-medium">Original Amount</span> <span class="desc-light">— principal borrowed</span></div>
+            <div><span class="font-medium">Interest Rate (%)</span> <span class="desc-light">— annual or periodic rate</span></div>
+            <div><span class="font-medium">Term</span> <span class="desc-light">— duration in months/years</span></div>
+            <div><span class="font-medium">Monthly Amortization</span> <span class="desc-light">— fixed monthly payment</span></div>
+            <div><span class="font-medium">Start Date / End Date</span> <span class="desc-light">— loan timeline</span></div>
+            <div><span class="font-medium">Remaining Balance</span> <span class="desc-light">— outstanding principal</span></div>
+            <div><span class="font-medium">Next Payment Date</span> <span class="desc-light">— upcoming due date</span></div>
+            <div><span class="font-medium">Remarks</span> <span class="desc-light">— collateral, guarantor, notes</span></div>
+          </div>
+        </div>
+
+        <!-- RECEIVABLES -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Receivables</h3>
+          <div class="space-y-1 text-sm bg-gray-50 dark:bg-gray-900/40 p-3 rounded-xl">
+            <div><span class="font-medium">Customer Name</span> <div class="desc-light">— client or debtor</div></div>
+            <div><span class="font-medium">Invoice Number</span> <div class="desc-light">— unique reference</div></div>
+            <div><span class="font-medium">Amount Owed</span> <div class="desc-light">— outstanding balance</div></div>
+            <div><span class="font-medium">Due Date</span> <div class="desc-light">— payment deadline</div></div>
+            <div><span class="font-medium">Days Overdue</span> <div class="desc-light">— auto generated: days past due date</div></div>
+            <div><span class="font-medium">Status</span> <div class="desc-light">— current / paid / overdue</div></div>
+          </div>
+        </div>
+
+        <!-- POINT OF SALES SYSTEM + SETTINGS (Business settings) -->
+        <div class="mb-5">
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Point of Sales System</h3>
+          <div class="text-sm italic text-gray-500 bg-amber-50 dark:bg-gray-800/40 p-2 rounded-lg">To be continued — real-time POS, inventory sync, checkout module.</div>
+        </div>
+        
+        <div>
+          <h3 class="text-md font-medium text-gray-700 dark:text-gray-200 mb-2">Settings (Business level)</h3>
+          <div class="grid grid-cols-2 gap-1 text-sm bg-white dark:bg-gray-900/30 p-3 rounded-xl border">
+            <div><span class="font-medium">Currency</span><div class="desc-light">Local monetary symbol</div></div>
+            <div><span class="font-medium">Business Name</span><div class="desc-light">Legal entity name</div></div>
+            <div><span class="font-medium">Business Logo</span><div class="desc-light">Brand visual identity</div></div>
+            <div><span class="font-medium">Business Address</span><div class="desc-light">Physical or registered address</div></div>
+            <div><span class="font-medium">Owner's Capital</span><div class="desc-light">Initial investment by owner</div></div>
+            <div><span class="font-medium">Retained Earnings</span><div class="desc-light">Accumulated net profits not distributed</div></div>
+            <div class="col-span-2"><span class="font-medium">Drawings</span><div class="desc-light">Owner withdrawals from business</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 3. SETTINGS (global app) ========== -->
+      <div class="soft-divider"></div>
+      <section>
+        <div class="section-header border-l-4 border-rose-400 pl-3 mb-3">
+          <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Settings</h2>
+          <p class="text-xs text-gray-500">App preferences & configuration</p>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          <div class="feature-card rounded-xl p-3 border"><span class="font-medium">Toggle Dark/Light Mode</span><div class="desc-light">Switch between light and dark theme for eye comfort.</div></div>
+          <div class="feature-card rounded-xl p-3 border"><span class="font-medium">Profile Info</span><div class="desc-light">User account details, name, email, profile image.</div></div>
+          <div class="feature-card rounded-xl p-3 border"><span class="font-medium">Businesses</span><div class="desc-light">Manage multiple business entities, switch context.</div></div>
+          <div class="feature-card rounded-xl p-3 border"><span class="font-medium">App Info</span><div class="desc-light">Version, privacy policy, terms, support contact.</div></div>
+        </div>
+      </section>
+
+      <!-- subtle footer note -->
+      <div class="text-center text-[11px] text-gray-400 pt-4 pb-2 border-t border-gray-100 dark:border-gray-800 mt-2">
+        Complete mobile spec · every field described for clarity
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // dark mode toggle: smooth & respects user preference
+    const toggleBtn = document.getElementById('darkModeToggle');
+    const htmlElement = document.documentElement;
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    toggleBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  </script>
+</body>
+</html>
